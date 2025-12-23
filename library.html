@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Management System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+        .container {
+            width: 420px;
+            margin: 100px auto;
+            padding: 25px;
+            background: white;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #output {
+            margin-top: 20px;
+            color: blue;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Library Management System</h2>
+    <p>Demonstration of <b>Inheritance & Polymorphism</b></p>
+
+    <button onclick="borrowStudent()">Borrow Book (Student)</button>
+    <button onclick="borrowStaff()">Borrow Book (Staff)</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+    // Parent class
+    class Member {
+        constructor() {
+            this.borrowedBooks = 0;
+        }
+
+        getBorrowLimit() {
+            return 0;
+        }
+
+        borrowBook() {
+            if (this.borrowedBooks < this.getBorrowLimit()) {
+                this.borrowedBooks++;
+                return "Book borrowed successfully";
+            } else {
+                return "Borrowing limit reached";
+            }
+        }
+    }
+
+    // Child class - Student
+    class Student extends Member {
+        getBorrowLimit() {
+            return 3;
+        }
+    }
+
+    // Child class - Staff
+    class Staff extends Member {
+        getBorrowLimit() {
+            return 5;
+        }
+    }
+
+    // Objects
+    let student = new Student();
+    let staff = new Staff();
+
+    function borrowStudent() {
+        document.getElementById("output").innerText = student.borrowBook();
+    }
+
+    function borrowStaff() {
+        document.getElementById("output").innerText = staff.borrowBook();
+    }
+</script>
+
+</body>
+</html>
